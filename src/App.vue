@@ -44,7 +44,12 @@ window.addEventListener('resize', size)
         </button>
       </div>
       <nav>
-        <button v-for="(name, i) in nav" :key="name" :class="{ chosen: page === i }" @click="go(i)">
+        <button
+          v-for="(name, i) in nav"
+          :key="name"
+          :aria-current="page === i ? 'page' : undefined"
+          @click="go(i)"
+        >
           {{ name }}
         </button>
       </nav>

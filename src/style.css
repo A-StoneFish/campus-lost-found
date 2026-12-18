@@ -74,9 +74,6 @@ main:before {
   border-color: #ffffff69;
   background-color: #afc6ff55;
 }
-.Top [data-id='834'] .pane {
-  background: #eaf8ffb3;
-}
 [data-id='824'] img,
 [data-id='732'] img {
   filter: brightness(1.85);
@@ -209,17 +206,82 @@ select {
 .search::placeholder {
   color: #8690a1;
 }
-.Top [data-id='834'] {
-  transition: left 0.28s;
+.desktopNav {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  height: 36px;
 }
-.Top .navText {
-  color: white;
+.desktopNav button,
+.navPill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 24px;
+}
+.navPill {
+  background: #eaf8ffb3;
+  border: 1px solid white;
+  box-shadow:
+    inset 1px 1px 2px #fff9,
+    inset -1px -1px 2px #aab9ca1f;
+  backdrop-filter: blur(6px);
+  transition:
+    left 0.24s ease,
+    width 0.24s ease;
+  pointer-events: none;
+}
+.desktopNav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   white-space: nowrap;
-  background-image: none !important;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px #5978bf80;
 }
-.Top .navText.chosen {
+.desktopNav button:first-of-type {
+  letter-spacing: 0.02em;
+}
+.desktopNav button:hover:not([aria-current]) {
+  text-shadow: 0 1px 4px #3c58a6;
+}
+.desktopNav button[aria-current] {
   color: #303955;
+  font-weight: 600;
   text-shadow: none;
+}
+.desktopNav button[aria-current]:focus-visible {
+  outline-offset: -2px;
+}
+.navIcon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  background: currentColor;
+}
+.navIcon-0 {
+  mask:
+    url('./art/imgVector17.svg') center/13px 13px no-repeat,
+    url('./art/imgVector18.svg') center 9px/5.5px 1.14px no-repeat;
+}
+.navIcon-1 {
+  mask:
+    url('./art/imgVector14.svg') center top/13px 7.1px no-repeat,
+    url('./art/imgVector15.svg') center 6.2px/12.8px 3.8px no-repeat,
+    url('./art/imgVector16.svg') center bottom/12.8px 3.8px no-repeat;
+}
+.navIcon-2 {
+  mask: url('./art/imgVector13.svg') center/contain no-repeat;
+}
+.navIcon-3 {
+  mask: url('./art/imgGroup9.svg') center/contain no-repeat;
+}
+.navIcon-4 {
+  mask: url('./art/imgVector12.svg') center/contain no-repeat;
 }
 [data-id='731'] img.other {
   object-fit: contain;
@@ -716,7 +778,9 @@ dialog .event {
   font-size: clamp(11px, 3.1vw, 16px);
   color: #485d90;
 }
-.mobileTop .chosen {
+.mobileTop [aria-current] {
+  color: #303955;
+  font-weight: 600;
   background: #ffffffb0;
   box-shadow: inset 0 1px 2px white;
 }
@@ -946,18 +1010,8 @@ dialog .event {
     0 12px 23px #97b0ff54,
     inset 0 1px 2px white;
 }
-[data-id='834'] {
-  border: 1px solid white;
-}
-[data-id='853'] {
-  letter-spacing: 0.02em;
-}
 .Top [data-id='831'] {
   letter-spacing: 0.035em;
-}
-.Top .navText:not(.chosen) {
-  text-shadow: 0 1px 2px #5978bf80;
-  font-weight: 500;
 }
 .Feed .whitespace-pre-wrap {
   grid-template-columns: 94px 266px 134px 68px;

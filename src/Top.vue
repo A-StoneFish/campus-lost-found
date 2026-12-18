@@ -1,6 +1,17 @@
 <script setup>
 import Hit from './Hit.vue'
 import { nav, page, go, open, query } from './store.js'
+// The glass indicator and each button share the same bounds on the 1440px artboard.
+const tabs = [
+  { left: 366, width: 94 },
+  { left: 469, width: 128 },
+  { left: 603, width: 106 },
+  { left: 714, width: 128 },
+  { left: 844, width: 128 },
+]
+function tabBounds(i) {
+  return { left: tabs[i].left + 'px', width: tabs[i].width + 'px' }
+}
 </script>
 <template>
   <div
@@ -39,94 +50,20 @@ import { nav, page, go, open, query } from './store.js'
         "
         data-name="底部玻璃"
       />
-      <div
-        class="absolute h-[36px] left-[366px] pointer-events-none rounded-[24px] top-[42px] w-[94px]"
-        :style="{ left: [366, 470, 605, 714, 842][page] + 'px', width: (page === 0 ? 94 : 124) + 'px' }"
-        data-id="834"
-        data-name="悬浮按钮"
-      >
-        <div
-          aria-hidden
-          class="absolute backdrop-blur-[6px] pane inset-0 mix-blend-plus-lighter rounded-[24px]"
-        />
-        <div
-          class="absolute inset-0 rounded-[inherit] shadow-[inset_3px_3px_0.5px_-3.5px_#ffffff80,inset_2px_2px_1px_-2px_#b3b3b3,inset_-2px_-2px_1px_-2px_#b3b3b3,inset_0px_0px_0px_1px_#999,inset_0px_0px_22px_0px_#f2f2f280]"
-        />
-      </div>
-      <div class="absolute contents left-[858px] top-[47px]" data-id="835" data-name="数据分析">
-        <div
-          class="navText -translate-y-1/2 [word-break:break-word] absolute flex flex-col semibold justify-center leading-[0] left-[877px] not-italic text-[18px] text-shadow-[0.5px_0.5px_0px_#00000040] text-white top-[59.5px] tracking-[.05em] whitespace-nowrap"
-          data-id="836"
-          :class="{ chosen: page == 4 }"
+      <nav class="desktopNav" aria-label="主导航">
+        <span aria-hidden="true" class="navPill" :style="tabBounds(page)"></span>
+        <button
+          v-for="(label, i) in nav"
+          :key="label"
+          type="button"
+          :aria-current="page === i ? 'page' : undefined"
+          :style="tabBounds(i)"
+          @click="go(i)"
         >
-          <p class="leading-[normal]">数据分析</p>
-        </div>
-        <div class="absolute inset-[44.17%_39.51%_45%_59.58%]" data-id="837" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector12.svg" />
-        </div>
-      </div>
-      <div class="absolute contents left-[730px] top-[47px]" data-id="838" data-name="审核中心">
-        <div
-          class="navText -translate-y-1/2 [word-break:break-word] absolute flex flex-col semibold justify-center leading-[0] left-[747px] not-italic text-[18px] text-shadow-[0.5px_0.5px_0px_#00000040] text-white top-[59.5px] tracking-[.05em] whitespace-nowrap"
-          data-id="839"
-          :class="{ chosen: page == 3 }"
-        >
-          <p class="leading-[normal]">审核中心</p>
-        </div>
-        <div class="absolute inset-[44.17%_48.54%_45%_50.69%]" data-id="840">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgGroup9.svg" />
-        </div>
-      </div>
-      <div class="absolute contents left-[617px] top-[47px]" data-id="844" data-name="AI匹配">
-        <div
-          class="navText -translate-y-1/2 [word-break:break-word] absolute flex flex-col semibold justify-center leading-[0] left-[636px] not-italic text-[18px] text-shadow-[0.5px_0.5px_0px_#00000040] text-white top-[59.5px] tracking-[.05em] whitespace-nowrap"
-          data-id="845"
-          :class="{ chosen: page == 2 }"
-        >
-          <p class="leading-[normal]">AI匹配</p>
-        </div>
-        <div class="absolute inset-[44.17%_56.25%_45%_42.85%]" data-id="846" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector13.svg" />
-        </div>
-      </div>
-      <div class="absolute contents left-[487px] top-[47px]" data-id="847" data-name="失物管理">
-        <div
-          class="navText -translate-y-1/2 [word-break:break-word] absolute flex flex-col semibold justify-center leading-[0] left-[506px] not-italic text-[18px] text-shadow-[0.5px_0.5px_0px_#00000040] text-white top-[59.5px] tracking-[.05em] whitespace-nowrap"
-          data-id="848"
-          :class="{ chosen: page == 1 }"
-        >
-          <p class="leading-[normal]">失物管理</p>
-        </div>
-        <div class="absolute inset-[44.17%_65.28%_49.91%_33.82%]" data-id="849" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector14.svg" />
-        </div>
-        <div class="absolute inset-[49.33%_65.29%_47.5%_33.82%]" data-id="850" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector15.svg" />
-        </div>
-        <div class="absolute inset-[51.83%_65.29%_45%_33.82%]" data-id="851" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector16.svg" />
-        </div>
-      </div>
-      <div class="absolute contents left-[385px] top-[47px]" data-id="852" data-name="首页">
-        <div
-          class="navText -translate-y-1/2 [word-break:break-word] absolute bg-clip-text flex flex-col semibold justify-center leading-[0] left-[404px] not-italic text-[18px] text-[transparent] top-[59.5px] tracking-[.05em] whitespace-nowrap"
-          data-id="853"
-          :class="{ chosen: page == 0 }"
-          style="
-            background-image:
-              url('data:image/svg+xml;utf8,&lt;svg viewBox=%270 0 37 25%27 xmlns=%27http://www.w3.org/2000/svg%27 preserveAspectRatio=%27none%27&gt;&lt;rect x=%270%27 y=%270%27 height=%27100%%27 width=%27100%%27 fill=%27url(%23grad)%27 opacity=%271%27/&gt;&lt;defs&gt;&lt;radialGradient id=%27grad%27 gradientUnits=%27userSpaceOnUse%27 cx=%270%27 cy=%270%27 r=%2710%27 gradientTransform=%27matrix(2.7213e-8 -2.1336 3.1578 1.344e-7 19.625 21.336)%27&gt;&lt;stop stop-color=%27rgba(23,27,50,1)%27 offset=%270%27/&gt;&lt;stop stop-color=%27rgba(39,44,67,1)%27 offset=%270.25%27/&gt;&lt;stop stop-color=%27rgba(56,61,85,1)%27 offset=%270.5%27/&gt;&lt;stop stop-color=%27rgba(89,94,119,1)%27 offset=%271%27/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;&lt;/svg&gt;'),
-              linear-gradient(90deg, rgb(51, 51, 51) 0%, rgb(51, 51, 51) 100%);
-          "
-        >
-          <p class="leading-[normal]">首页</p>
-        </div>
-        <div class="absolute inset-[44.17%_72.36%_45%_26.74%]" data-id="854" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector17.svg" />
-        </div>
-        <div class="absolute inset-[51.87%_72.62%_47.18%_27%]" data-id="855" data-name="Vector">
-          <img alt="" class="absolute block inset-0 max-w-none size-full" src="./art/imgVector18.svg" />
-        </div>
-      </div>
+          <span aria-hidden="true" :class="['navIcon', 'navIcon-' + i]"></span>
+          <span>{{ label }}</span>
+        </button>
+      </nav>
     </div>
     <div
       class="-translate-y-1/2 absolute h-[41px] left-[1025px] overflow-clip rounded-[24px] top-[calc(50%-0.5px)] w-[281px]"
@@ -194,13 +131,6 @@ import { nav, page, go, open, query } from './store.js'
       </div>
     </div>
 
-    <Hit
-      v-for="(label, i) in nav"
-      :key="label"
-      :box="[[365, 468, 598, 710, 840][i], 32, [98, 126, 108, 126, 130][i], 56]"
-      :label="label"
-      @click="go(i)"
-    />
     <Hit :box="[35, 25, 280, 70]" label="返回首页" @click="go(0)" />
     <Hit :box="[1249, 38, 45, 43]" label="搜索" @click="go(1, -1, query)" />
     <Hit :box="[1314, 37, 37, 44]" label="通知" @click="open('系统动态')" />

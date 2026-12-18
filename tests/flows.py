@@ -30,7 +30,17 @@ with sync_playwright() as p:
   t.wait_for_timeout(180)
   for label in ['失物管理','AI匹配','审核中心','数据分析','首页']:
    nav(label)
-   t.wait_for_timeout(80)
+   t.wait_for_timeout(320 if w>=940 else 80)
+   selected=t.locator('nav button[aria-current="page"]')
+   assert selected.count()==1 and selected.inner_text()==label
+   if w>=940:
+    assert selected.bounding_box()==t.locator('.navPill').bounding_box()
+    assert selected.evaluate('''button=>{
+     const style=getComputedStyle(button)
+     const icon=getComputedStyle(button.querySelector('.navIcon'))
+     return style.backgroundColor==='rgba(0, 0, 0, 0)' && style.boxShadow==='none' &&
+       style.color===icon.backgroundColor && icon.maskImage!=='none'
+    }'''), (label,w)
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),(label,w)
    if label!='首页': assert t.locator('h1').inner_text()==label
   print('layout',w,'OK')
