@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="5.47651" height="1.13346" viewBox="0 0 5.47651 1.13346" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector">
+<use xlink:href="#stroke0_0_29" fill="#333333"/>
+<use xlink:href="#stroke0_0_29" fill="url(#paint0_radial_0_29)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_29" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2.90477 0.967352) rotate(-90) scale(0.967352 4.67392)">
+<stop stop-color="#171B32"/>
+<stop offset="1" stop-color="#595E77"/>
+</radialGradient>
+<path id="stroke0_0_29" d="M4.90776 1.13346H0.56875C0.494049 1.1335 0.420072 1.11888 0.351049 1.09042C0.282026 1.06196 0.219311 1.02023 0.166489 0.967612C0.113667 0.914992 0.0717752 0.852517 0.0432078 0.783759C0.0146404 0.715 -4.21257e-05 0.641306 9.07798e-08 0.566891C9.07798e-08 0.253373 0.254348 0 0.56875 0H4.90776C5.22248 0 5.47651 0.253373 5.47651 0.566891C5.47651 0.717071 5.41662 0.861098 5.31002 0.967291C5.20342 1.07348 5.05884 1.13314 4.90808 1.13314L4.90776 1.13346Z"/>
+</defs>
+</svg>

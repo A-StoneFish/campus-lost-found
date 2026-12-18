@@ -1,0 +1,7 @@
+node_modules/
+.codex/
+src/utilities.css
+Campus-Lost-Found.html
+*.zip
+.DS_Store
+__pycache__/
